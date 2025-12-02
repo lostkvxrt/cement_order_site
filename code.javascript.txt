@@ -1,0 +1,67 @@
+let selectedProduct = '';
+let selectedQty = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Step 1: Select product
+    document.querySelectorAll('.big-button[data-product]').forEach(button => {
+        button.addEventListener('click', () => {
+            selectedProduct = button.dataset.product;
+            showStep(2);
+        });
+    });
+
+    // Step 2: Select quantity
+    document.querySelectorAll('.qty-button').forEach(button => {
+        button.addEventListener('click', () => {
+            selectedQty = button.dataset.qty;
+            showStep(3);
+        });
+    });
+
+    document.getElementById('custom-submit').addEventListener('click', () => {
+        const customQty = document.getElementById('custom-qty').value;
+        if (customQty && customQty > 0) {
+            selectedQty = customQty;
+            showStep(3);
+        }
+    });
+
+    // Step 3: Form submit
+    document.getElementById('details-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const mobile = document.getElementById('mobile').value;
+        const pincode = document.getElementById('pincode').value;
+        const address = document.getElementById('address').value;
+
+        // Show summary
+        document.getElementById('summary-text').textContent = `आपने ${selectedProduct} के ${selectedQty} bags चुने हैं। हम जल्दी ही डिलीवरी कन्फर्म करेंगे।`;
+        document.getElementById('summary').style.display = 'block';
+    });
+
+    // Confirm order
+    document.getElementById('confirm-order').addEventListener('click', () => {
+        const order = {
+            product: selectedProduct,
+            qty: selectedQty,
+            name: document.getElementById('name').value,
+            mobile: document.getElementById('mobile').value,
+            pincode: document.getElementById('pincode').value,
+            address: document.getElementById('address').value,
+            timestamp: new Date().toISOString()
+        };
+
+        // Save to localStorage (demo for orders.json)
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        orders.push(order);
+        localStorage.setItem('orders', JSON.stringify(orders));
+
+        // Show success
+        showStep(4); // Success step
+    });
+});
+
+function showStep(stepNumber) {
+    document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+    document.getElementById(`step${stepNumber}`).classList.add('active');
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cement Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="step1" class="step active">
+        <h1>Choose Cement Type</h1>
+        <div class="button-grid">
+            <button class="big-button" data-product="Dalmia">Dalmia</button>
+            <button class="big-button" data-product="Dsp">Dsp</button>
+            <button class="big-button" data-product="UltraTech">UltraTech</button>
+            <button class="big-button" data-product="Ssc gold">Ssc gold</button>
+            <button class="big-button" data-product="F2r">F2r</button>
+            <button class="big-button" data-product="Banger">Banger</button>
+            <button class="big-button" data-product="Jungrodhak">Jungrodhak</button>
+        </div>
+    </div>
+
+    <div id="step2" class="step">
+        <h1>Choose Quantity</h1>
+        <div class="button-grid">
+            <button class="big-button qty-button" data-qty="5">5 Bags</button>
+            <button class="big-button qty-button" data-qty="10">10 Bags</button>
+            <button class="big-button qty-button" data-qty="20">20 Bags</button>
+            <button class="big-button qty-button" data-qty="50">50 Bags</button>
+            <input type="number" id="custom-qty" placeholder="Custom Quantity" min="1">
+            <button class="big-button" id="custom-submit">Use Custom</button>
+        </div>
+    </div>
+
+    <div id="step3" class="step">
+        <h1>Customer Details</h1>
+        <form id="details-form">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+            <input type="text" id="pincode" placeholder="Pincode" required>
+            <textarea id="address" placeholder="Full Address" required></textarea>
+            <button type="submit" class="big-button">Submit Details</button>
+        </form>
+        <div id="summary" style="display: none;">
+            <p id="summary-text"></p>
+            <button class="big-button" id="confirm-order">Confirm Order</button>
+        </div>
+    </div>
+
+    <div id="success" class="step" style="display: none;">
+        <h1>Order Placed!</h1>
+        <p>आपका ऑर्डर सफलतापूर्वक मिल गया! हम जल्द ही आपसे संपर्क करेंगे।</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

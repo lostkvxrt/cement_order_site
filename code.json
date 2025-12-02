@@ -1,0 +1,11 @@
+[
+    {
+        "product": "Dalmia",
+        "qty": "10",
+        "name": "John Doe",
+        "mobile": "1234567890",
+        "pincode": "110001",
+        "address": "123 Main St, City",
+        "timestamp": "2023-10-01T12:00:00.000Z"
+    }
+]
